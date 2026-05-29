@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RecycledForLife | Take Action Yangon</title>
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="Image/Media (18).jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+        /* --- COPY-PASTED CORE STYLES FROM HOME PAGE --- */
+        :root {
+            --primary: #0ca8e6;
+            --secondary: #05d5ff;
+            --dark: #1a1a1a;
+            --white: #ffffff;
+            --bg: #f8fdff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            color: #333; 
+            line-height: 1.6; 
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('Image/Media (19).jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Keeps the photo in place as you scroll */
+            background-repeat: no-repeat;
+        }
+ 
+        /* --- NAV BAR (Identical to Home) --- */
+        nav {
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            height: 90px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .brand { display: flex; align-items: center; text-decoration: none; }
+        .logo-box {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+        .logo-text { font-size: 1.4rem; font-weight: 800; color: var(--dark); letter-spacing: -1px; }
+        .logo-text span { color: var(--primary); }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 25px; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 600; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary); }
+        #menu-btn { display: none; }
+        .menu-icon { display: none; cursor: pointer; font-size: 1.6rem; color: var(--dark); }
+ 
+        /* --- PLEDGE SPECIFIC STYLES --- */
+        .pledge-container { max-width: 800px; margin: 140px auto 60px; padding: 0 20px; }
+        .pledge-header { text-align: center; margin-bottom: 40px; }
+        .pledge-header h1 { font-size: 2.5rem; color: var(--dark); margin-bottom: 10px; }
+        .pledge-header p { color: #666; max-width: 600px; margin: 0 auto; }
+
+        .pledge-container h1 {
+            color: white;
+        }
+        
+        .pledge-container p {
+            color: white;
+        }
+ 
+        .pledge-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: 0.3s;
+            border-left: 5px solid #eee;
+            cursor: pointer;
+        }
+ 
+        /* Interactive look when hovering over a pledge option */
+        .pledge-card:hover { border-left-color: var(--primary); transform: translateX(5px); }
+ 
+        .pledge-card input[type="checkbox"] {
+            width: 25px;
+            height: 25px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            margin-top: 5px;
+            flex-shrink: 0; /* Prevents checkbox from squeezing down on narrow displays */
+        }
+ 
+        .pledge-text h3 { color: var(--dark); margin-bottom: 5px; font-size: 1.25rem; }
+        .pledge-text p { color: #666; font-size: 0.95rem; }
+ 
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.3s;
+            margin-top: 40px;
+            box-shadow: 0 4px 15px rgba(12, 168, 230, 0.3);
+        }
+        .submit-btn:hover { background: var(--secondary); transform: translateY(-2px); }
+ 
+        /* --- FOOTER --- */
+        footer { background: var(--dark); color: #bbb; padding: 60px 8% 30px; margin-top: 80px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 50px; }
+        .footer-col h4 { color: white; margin-bottom: 25px; }
+        .footer-col ul { list-style: none; }
+        .footer-col a { color: #888; text-decoration: none; }
+ 
+        /* ==========================================
+           UPDATED MOBILE RESPONSIVE STYLES (Under 768px)
+           ========================================== */
+        @media (max-width: 768px) {
+            /* 1. Show and display the hamburger icon */
+            .menu-icon { 
+                display: block; 
+            }
+ 
+            /* 2. Hide desktop navbar links and turn into mobile sliding menu overlay */
+            .nav-links { 
+                position: fixed; 
+                top: 90px; 
+                left: -100%; 
+                width: 100%; 
+                height: calc(100vh - 90px);
+                background: var(--white); 
+                flex-direction: column; 
+                align-items: center; 
+                padding-top: 40px; 
+                transition: 0.3s ease-in-out;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            }
+ 
+            .nav-links li { 
+                margin: 20px 0; 
+            }
+ 
+            .nav-links a {
+                font-size: 1.15rem;
+            }
+ 
+            /* The check trigger rule to show menu tray */
+            #menu-btn:checked ~ .nav-links { 
+                left: 0; 
+            }
+ 
+            /* 3. Adjust Layout Spacing for Mobile Screens */
+            .pledge-container { 
+                margin-top: 110px; /* Brings it down safely beneath mobile bar */
+                padding: 0 15px; 
+            }
+ 
+            .pledge-header h1 { 
+                font-size: 1.85rem; /* Downsize header text so it doesn't break into awkward multiple lines */
+            }
+ 
+            .pledge-header p {
+                font-size: 0.95rem;
+            }
+ 
+            .pledge-card { 
+                padding: 20px; /* Slightly tighter padding inside cards to fit mobile aspect ratios */
+                gap: 15px;
+            }
+ 
+            .pledge-text h3 {
+                font-size: 1.1rem;
+            }
+ 
+            .pledge-text p {
+                font-size: 0.88rem;
+            }
+ 
+            .submit-btn {
+                padding: 15px;
+                font-size: 1rem;
+            }
+        }
+</style>
+</head>
+<body>
+ 
+    <nav>
+        <a href="#" class="brand">
+            <div class="logo-box">RFL</div> <div class="logo-text">Recycled<span>ForLife</span></div>
+        </a>
+        
+        <input type="checkbox" id="menu-btn">
+        <label for="menu-btn" class="menu-icon"><i class="fas fa-bars"></i></label>
+ 
+        <ul class="nav-links">
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="aboutuspage.html">About Us</a></li>
+            <li><a href="discoverypage.html">Discovery</a></li>
+            <li><a href="actionhubpage.html">Action Hub Page</a></li>
+            <li><a href="actionresult.html">Action Result Page</a></li>
+        </ul>
+    </nav>
+ 
+    <main class="pledge-container">
+        <div class="pledge-header">
+            <h1>The Yangon Green Pledge</h1>
+            <p>Change starts at home. Check the boxes of the sustainable actions you commit to practicing in your township!</p>
+        </div>
+ 
+        <form action="result.html" method="GET">
+ 
+            <label class="pledge-card">
+                <input type="checkbox" name="action1">
+                <div class="pledge-text">
+                    <h3>Ditch Single-Use Plastic Bags</h3>
+                    <p>I will bring my own reusable tote or canvas bag when shopping at City Mart or my local neighborhood wet market.</p>
+                </div>
+            </label>
+ 
+            <label class="pledge-card">
+                <input type="checkbox" name="action2">
+                <div class="pledge-text">
+                    <h3>Practice 2-Bin Sorting</h3>
+                    <p>I commit to separating my household wet waste from dry recyclables (like PET bottles and aluminum cans) before YCDC collection.</p>
+                </div>
+            </label>
+ 
+            <label class="pledge-card">
+                <input type="checkbox" name="action3">
+                <div class="pledge-text">
+                    <h3>Say No to Plastic Straws & Cutlery</h3>
+                    <p>When ordering food delivery or dining out in Kamayut or Bahan, I will decline plastic straws and single-use utensils.</p>
+                </div>
+            </label>
+ 
+            <label class="pledge-card">
+                <input type="checkbox" name="action4">
+                <div class="pledge-text">
+                    <h3>Support Local Informal Recyclers</h3>
+                    <p>Instead of tossing out clean plastics, cardboard, and glass, I will save them for neighborhood waste collectors or local junk shops (Kyat-Pwa).</p>
+                </div>
+            </label>
+ 
+            <button type="submit" class="submit-btn">Submit My Eco Pledge</button>
+        </form>
+    </main>
+ 
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>RecycledForLife</h4>
+                <p>A student-led initiative focused on making Yangon the cleanest city in Southeast Asia. We believe education is the strongest tool for environmental change.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="discovery.html">Yangon Stats</a></li>
+                    <li><a href="quiz.html">Awareness Quiz</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@RecycleForLife.org</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Kamayut Township, Yangon</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align:center; font-size: 0.8rem; border-top: 1px solid #333; padding-top: 30px;">
+            &copy; 2026 RecycledForLife. All rights reserved.
+        </div>
+    </footer>
+ 
+</body>
+</html>

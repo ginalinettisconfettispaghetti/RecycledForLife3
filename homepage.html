@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecycledForLife | Yangon’s Plastic Action Hub</title>
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="Image/Media (18).jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ca8e6;
+            --secondary: #05d5ff;
+            --accent: #ff9f43;
+            --dark: #1a1a1a;
+            --white: #ffffff;
+            --bg: #f8fdff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg); color: #333; line-height: 1.6; }
+
+        /* --- Navigation --- */
+        nav {
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            height: 90px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        /* Group Logo Styling */
+        .brand { display: flex; align-items: center; text-decoration: none; }
+        .logo-box {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        .logo-text { font-size: 1.4rem; font-weight: 800; color: var(--dark); letter-spacing: -1px; }
+        .logo-text span { color: var(--primary); }
+
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 25px; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 600; transition: 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary); }
+
+        #menu-btn { display: none; }
+        .menu-icon { display: none; cursor: pointer; font-size: 1.6rem; }
+
+        /* --- HERO UPPER BACKGROUND PHOTO (FULL SCREEN WIDTH) --- */
+        .hero {
+            height: 85vh;
+            /* This targets your glass plastic image and stretches it across the entire upper container background */
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+                        url('Image/plastic.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            margin-top: 90px;
+        }
+        .hero-content {
+            max-width: 800px;
+            width: 100%;
+        }
+        .hero-content h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin-bottom: 20px; font-weight: 800; }
+        .hero-content p { font-size: 1.3rem; max-width: 700px; margin: 0 auto 35px; opacity: 0.95; }
+
+        /* --- Info Grid --- */
+        .section { padding: 80px 8%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-title hr { width: 60px; height: 4px; background: var(--primary); border: none; margin: 0 auto; }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        .info-box { background: white; padding: 40px; border-radius: 15px; border-bottom: 5px solid var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .info-box i { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; display: block; }
+        .info-box h3 { margin-bottom: 15px; font-size: 1.5rem; }
+
+        /* --- FAQ (Pure CSS Details) --- */
+        .faq-wrap { max-width: 900px; margin: 0 auto; }
+        details { background: white; margin-bottom: 15px; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+        summary { padding: 20px; font-weight: bold; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        summary::after { content: '+'; font-size: 1.5rem; color: var(--primary); }
+        details[open] summary::after { content: '-'; }
+        .answer { padding: 0 20px 20px; color: #666; font-size: 0.95rem; line-height: 1.8; border-top: 1px solid #f0f0f0; padding-top: 15px; }
+
+        /* --- Footer --- */
+        footer { background: var(--dark); color: #bbb; padding: 80px 8% 30px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 50px; margin-bottom: 50px; }
+        .footer-col h4 { color: white; margin-bottom: 25px; font-size: 1.2rem; }
+        .footer-col p { font-size: 0.9rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col a { color: #888; text-decoration: none; transition: 0.3s; }
+        .footer-col a:hover { color: var(--primary); padding-left: 5px; }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed; top: 90px; left: -100%; width: 100%; height: calc(100vh - 90px);
+                background: white; flex-direction: column; align-items: center; transition: 0.5s; padding-top: 50px;
+            }
+            .nav-links li { margin: 20px 0; }
+            .menu-icon { display: block; }
+            #menu-btn:checked ~ .nav-links { left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="brand">
+            <div class="logo-box">RFL</div> <div class="logo-text">Recycled<span>ForLife</span></div>
+        </a>
+        
+        <input type="checkbox" id="menu-btn">
+        <label for="menu-btn" class="menu-icon"><i class="fas fa-bars"></i></label>
+
+        <ul class="nav-links">
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="aboutuspage.html">About Us</a></li>
+            <li><a href="discoverypage.html">Discovery</a></li>
+            <li><a href="actionhubpage.html">Action Hub Page</a></li>
+            <li><a href="actionresult.html">Action Result Page</a></li>
+        </ul>
+    </nav>
+
+    <!-- The header section handles your full-width photo backdrop directly now -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Home Page</h1>
+
+            <p>
+                From the streets of Sanchaung to the banks of the Yangon River,
+                we are fighting to reclaim our city from the plastic tide.
+            </p>
+
+            <div>
+                <a href="discoverypage.html"
+                   style="background:var(--primary); color:white; padding:18px 40px;
+                   text-decoration:none; border-radius:50px; font-weight:bold;
+                   display:inline-block; transition: 0.3s; box-shadow: 0 4px 15px rgba(12, 168, 230, 0.4);">
+                    Start Discovering
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="section-title">
+            <h2>Critical Insights</h2>
+            <hr>
+        </div>
+        
+        <div class="feature-grid">
+            <div class="info-box">
+                <i class="fas fa-ship"></i>
+                <h3>29 Tons Daily</h3>
+                <p>Every single day, approximately 29 tons of plastic garbage are tossed directly into the Yangon River, threatening the fishing communities in the Delta.</p>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-bolt"></i>
+                <h3>Waste-to-Energy</h3>
+                <p>Did you know? Yangon now utilizes a specialized plant in Shwepyithar that converts municipal waste into electricity, helping reduce landfill pressure.</p>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-users"></i>
+                <h3>The 33 Townships</h3>
+                <p>YCDC manages waste across all 33 townships, but over 40% of residents still rely on informal waste disposal. We need to bridge this gap.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #f0f7f9;">
+        <div class="section-title">
+            <h2>Yangon FAQ</h2>
+            <hr>
+        </div>
+
+        <div class="faq-wrap">
+            <details>
+                <summary>Where is Yangon's biggest waste problem located?</summary>
+                <div class="answer">
+                    The <strong>Htein Bin Landfill</strong> in Hlaing Tharyar is the epicenter. It handles over 1,500 tons of waste daily. When plastic isn't separated, it causes dangerous methane fires that affect the health of thousands of nearby residents.
+                </div>
+            </details>
+            <details>
+                <summary>Can I find recycling centers in Yangon?</summary>
+                <div class="answer">
+                    Yes! While there are many informal "Junk Shops" (Kyat-Pwa) that buy plastic, newer initiatives like the <strong>RecyGlo</strong> and various YCDC collection points are expanding across North and South Dagon.
+                </div>
+            </details>
+            <details>
+                <summary>What is the "National Plastic Action Plan 2026"?</summary>
+                <div class="answer">
+                    It is a new government roadmap to eliminate single-use plastics in major cities like Yangon by encouraging 3R (Reduce, Reuse, Recycle) principles and holding producers accountable.
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>RecycledForLife</h4>
+                <p>A student-led initiative focused on making Yangon the cleanest city in Southeast Asia. We believe education is the strongest tool for environmental change.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="discovery.html">Yangon Stats</a></li>
+                    <li><a href="quiz.html">Awareness Quiz</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@RecycleForLife.org</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Kamayut Township, Yangon</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align:center; font-size: 0.8rem; border-top: 1px solid #333; padding-top: 30px;">
+            &copy; 2026 RecycledForLife. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecycledForLife | About Our Team</title>
+    <!-- Favicon link updated to your explicit logo file -->
+       <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="Image/Media (18).jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ca8e6;
+            --secondary: #05d5ff;
+            --dark: #1a1a1a;
+            --white: #ffffff;
+            --bg: #f8fdff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg); color: #333; line-height: 1.6; }
+ 
+        /* --- NAV BAR --- */
+        nav {
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            height: 90px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .brand { display: flex; align-items: center; text-decoration: none; }
+        .logo-box {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+        .logo-text { font-size: 1.4rem; font-weight: 800; color: var(--dark); letter-spacing: -1px; }
+        .logo-text span { color: var(--primary); }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 25px; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 600; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary); }
+       
+        #menu-btn { display: none; }
+        .menu-icon { display: none; cursor: pointer; font-size: 1.6rem; color: var(--dark); }
+ 
+        /* --- MAIN LAYOUT --- */
+        .about-container { max-width: 1000px; margin: 140px auto 60px; padding: 0 20px; }
+       
+        .hero-banner { text-align: center; margin-bottom: 40px; }
+        .hero-banner h1 { font-size: 2.5rem; color: var(--dark); margin-bottom: 10px; }
+       
+        .main-about { background: var(--white); padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 50px; }
+        .main-about img { width: 100%; height: 350px; object-fit: cover; border-radius: 10px; margin-bottom: 30px; }
+        .main-about h2 { color: var(--dark); margin-bottom: 15px; font-size: 1.8rem; }
+        .main-about p { color: #555; margin-bottom: 25px; }
+ 
+        /* --- TEAM SECTOR --- */
+        .team-title { text-align: center; margin-bottom: 40px; font-size: 2rem; color: var(--dark); }
+        .team-grid { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; }
+        .member-card { flex: 1; min-width: 220px; max-width: 235px; background: var(--white); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.03); border-bottom: 4px solid var(--primary); }
+        .member-card img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; margin-bottom: 15px; border: 3px solid #eee; }
+        .member-card h3 { font-size: 1.15rem; color: var(--dark); margin-bottom: 5px; }
+        .member-card p { font-size: 0.9rem; color: var(--primary); font-weight: 600; }
+ 
+        /* --- FOOTER --- */
+        footer { background: var(--dark); color: #bbb; padding: 60px 8% 30px; margin-top: 80px; }
+        .footer-grid { display: flex; flex-wrap: wrap; gap: 50px; justify-content: space-between; }
+        .footer-col { flex: 1; min-width: 200px; }
+        .footer-col h4 { color: white; margin-bottom: 25px; }
+        .footer-col ul { list-style: none; }
+        .footer-col a { color: #888; text-decoration: none; }
+        .footer-col li { margin-bottom: 10px; }
+ 
+        /* --- MOBILE MEDIA QUERY --- */
+        @media (max-width: 768px) {
+            .menu-icon { display: block; }
+            .nav-links { position: fixed; top: 90px; left: -100%; width: 100%; height: calc(100vh - 90px); background: var(--white); flex-direction: column; align-items: center; padding-top: 40px; transition: 0.3s; box-shadow: 0 10px 15px rgba(0,0,0,0.05); }
+            .nav-links li { margin: 20px 0; margin-left: 0; }
+            #menu-btn:checked ~ .nav-links { left: 0; }
+            .about-container { margin-top: 110px; }
+            .hero-banner h1 { font-size: 1.9rem; }
+            .main-about { padding: 20px; }
+            .main-about img { height: 200px; }
+            .member-card { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+ 
+    <nav>
+        <a href="homepage.html" class="brand">
+            <div class="logo-box">RFL</div>
+            <div class="logo-text">Recycled<span>ForLife</span></div>
+        </a>
+        <input type="checkbox" id="menu-btn">
+        <label for="menu-btn" class="menu-icon"><i class="fas fa-bars"></i></label>
+        <ul class="nav-links">
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="aboutuspage.html" style="color: var(--primary);">About Us</a></li>
+            <li><a href="discoverypage.html">Discovery</a></li>
+            <li><a href="actionhubpage.html">Action Hub Page</a></li>
+            <li><a href="actionresult.html">Action Result Page</a></li>
+        </ul>
+    </nav>
+ 
+    <main class="about-container">
+        <div class="hero-banner">
+            <h1>About Our Project</h1>
+        </div>
+ 
+        <div class="main-about">
+            <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?q=80&w=1200&auto=format&fit=crop" alt="Plastic Waste Campaign">
+           
+            <h2>Who We Are</h2>
+            <p>We are a dedicated student group passionate about raising critical community awareness regarding plastic pollution and environmental preservation. Our focus is to inspire individuals to minimize single-use plastics and construct a sustainable roadmap for our cities.</p>
+ 
+            <h2>Our Mission</h2>
+            <p>Unmanaged plastic waste threatens global water resources, marine environments, and human health. We believe structural change begins with small adjustments: systematically adopting recycling frameworks, promoting material reusability, and altering local consumption choices.</p>
+        </div>
+ 
+        <h2 class="team-title">Meet Our Team</h2>
+        <div class="team-grid">
+            <!-- Member 1: Hnin Thawdar -->
+            <div class="member-card">
+                <img src="Image/Media (17).jpg" alt="Hnin Thawdar">
+                <h3>Hnin Thawdar</h3>
+                <p>Project Contributor</p>
+            </div>
+            <!-- Member 2: Myat Noe Aung -->
+            <div class="member-card">
+                <img src="Image/myatnoeaung.jpg" alt="Myat Noe Aung">
+                <h3>Myat Noe Aung</h3>
+                <p>Environmental Research</p>
+            </div>
+            <!-- Member 3: Alex -->
+            <div class="member-card">
+                <img src="Image/alex.png" alt="Alex">
+                <h3>Alex</h3>
+                <p>Technical Layout</p>
+            </div>
+            <!-- Member 4: Kyi Min Hein -->
+            <div class="member-card">
+                <img src="Image/kyiminhein.jpg" alt="Kyi Min Hein">
+                <h3>Kyi Min Hein</h3>
+                <p>Communications Lead</p>
+            </div>
+        </div>
+    </main>
+ 
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>RecycledForLife</h4>
+                <p>A student-led initiative focused on making Yangon the cleanest city in Southeast Asia. We believe education is our strongest asset for long-term ecological adaptation.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="discovery.html">Yangon Stats</a></li>
+                    <li><a href="the action hub page.html">Action Hub</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Details</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@RecycleForLife.org</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Kamayut Township, Yangon</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+ 
+</body>
+</html>

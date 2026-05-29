@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RecycledForLife | Myanmar Plastic Discovery</title>
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="Image/Media (18).jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+--primary:#0ca8e6;
+--secondary:#05d5ff;
+--dark:#1a1a1a;
+--white:#ffffff;
+--bg:#f8fdff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background-color:var(--bg);color:#333;line-height:1.6;}
+ 
+/* --- NAV BAR --- */
+nav{
+background:var(--white);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 5%;
+height:90px;
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+.brand{display:flex;align-items:center;text-decoration:none;}
+.logo-box{
+width:50px;
+height:50px;
+background:var(--primary);
+color:white;
+border-radius:8px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+margin-right:12px;
+}
+.logo-text{font-size:1.4rem;font-weight:800;color:var(--dark);letter-spacing:-1px;}
+.logo-text span{color:var(--primary);}
+.nav-links{display:flex;list-style:none;}
+.nav-links li{margin-left:25px;}
+.nav-links a{text-decoration:none;color:#555;font-weight:600;font-size:0.95rem;}
+.nav-links a:hover{color:var(--primary);}
+ 
+#menu-btn{display:none;}
+.menu-icon{display:none;cursor:pointer;font-size:1.6rem;color:var(--dark);}
+ 
+/* --- CONTENT CONTAINER --- */
+.discovery-container{
+max-width:1200px;
+margin:140px auto 60px;
+padding:0 20px;
+}
+ 
+.section-title{text-align:center;margin-bottom:40px;}
+.section-title h1{
+font-size:2.5rem;
+color:var(--dark);
+margin-bottom:10px;
+}
+.section-title hr{
+width:60px;
+height:4px;
+background:var(--primary);
+border:none;
+margin:0 auto;
+}
+ 
+/* --- MYANMAR STATS MEDIA BLOCK --- */
+.media-grid{
+display:flex;
+flex-wrap:wrap;
+gap:30px;
+margin-bottom:50px;
+align-items:center;
+}
+ 
+.info-card{
+flex:1;
+min-width:300px;
+background:var(--white);
+padding:35px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.05);
+border-left:5px solid var(--primary);
+}
+ 
+.info-card p{
+margin-bottom:20px;
+font-size:1.05rem;
+color:#444;
+text-align:justify;
+}
+ 
+.explore-link{
+display:inline-block;
+color:var(--primary);
+font-weight:bold;
+text-decoration:none;
+}
+ 
+.explore-link:hover{
+text-decoration:underline;
+}
+ 
+.video-box{
+flex:1;
+min-width:300px;
+}
+ 
+.video-box video{
+width:100%;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.05);
+display:block;
+}
+ 
+/* --- CAUSES GRID --- */
+.causes-grid{
+display:flex;
+flex-wrap:wrap;
+gap:25px;
+margin-bottom:60px;
+}
+ 
+.cause-box{
+flex:1;
+min-width:280px;
+background:#eef9fd;
+padding:25px;
+border-radius:12px;
+border-top:4px solid #005577;
+}
+ 
+.cause-box h3{
+color:#005577;
+margin-bottom:10px;
+}
+ 
+/* --- SOLUTIONS & SENSORS SECTIONS --- */
+ 
+.inner-section{
+margin-bottom:60px;
+}
+ 
+.inner-section h2{
+font-size:2rem;
+color:var(--dark);
+margin-bottom:30px;
+text-align:center;
+}
+ 
+.solutions-grid{
+display:flex;
+flex-wrap:wrap;
+gap:25px;
+}
+ 
+.solution-card{
+flex:1;
+min-width:220px;
+background:var(--white);
+padding:20px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.04);
+text-align:center;
+border-top:4px solid var(--secondary);
+}
+ 
+.solution-card img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:8px;
+margin-top:15px;
+}
+ 
+.sensor-stack{
+display:flex;
+flex-direction:column;
+gap:15px;
+max-width:900px;
+margin:0 auto;
+}
+ 
+.sensor-card{
+background:#eef9fd;
+padding:20px;
+border-left:6px solid #005577;
+border-radius:0 8px 8px 0;
+}
+ 
+/* --- FOOTER --- */
+ 
+footer{
+background:var(--dark);
+color:#bbb;
+padding:60px 8% 30px;
+margin-top:80px;
+}
+ 
+.footer-grid{
+display:flex;
+flex-wrap:wrap;
+gap:50px;
+justify-content:space-between;
+}
+ 
+.footer-col{
+flex:1;
+min-width:200px;
+}
+ 
+.footer-col h4{
+color:white;
+margin-bottom:25px;
+}
+ 
+.footer-col ul{
+list-style:none;
+}
+ 
+.footer-col a{
+color:#888;
+text-decoration:none;
+}
+ 
+.footer-col li{
+margin-bottom:10px;
+}
+ 
+/* --- MOBILE MEDIA QUERY --- */
+ 
+@media (max-width:768px){
+ 
+.menu-icon{
+display:block;
+}
+ 
+.nav-links{
+position:fixed;
+top:90px;
+left:-100%;
+width:100%;
+height:calc(100vh - 90px);
+background:var(--white);
+flex-direction:column;
+align-items:center;
+padding-top:40px;
+transition:0.3s;
+box-shadow:0 10px 15px rgba(0,0,0,0.05);
+}
+ 
+.nav-links li{
+margin:20px 0;
+margin-left:0;
+}
+ 
+#menu-btn:checked ~ .nav-links{
+left:0;
+}
+ 
+.discovery-container{
+margin-top:110px;
+}
+ 
+.section-title h1{
+font-size:1.9rem;
+}
+ 
+}
+</style>
+</head>
+<body>
+ 
+    <nav>
+        <a href="#" class="brand">
+            <div class="logo-box">RFL</div> <div class="logo-text">Recycled<span>ForLife</span></div>
+        </a>
+        
+        <input type="checkbox" id="menu-btn">
+        <label for="menu-btn" class="menu-icon"><i class="fas fa-bars"></i></label>
+
+        <ul class="nav-links">
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="aboutuspage.html">About Us</a></li>
+            <li><a href="discoverypage.html">Discovery</a></li>
+            <li><a href="actionhubpage.html">Action Hub Page</a></li>
+            <li><a href="actionresult.html">Action Result Page</a></li>
+        </ul>
+    </nav>
+ 
+<a href="index.html" class="brand">
+<div class="logo-box">RFL</div>
+<div class="logo-text">Recycled<span>ForLife</span></div>
+</a>
+ 
+<input type="checkbox" id="menu-btn">
+ 
+<label for="menu-btn" class="menu-icon">
+<i class="fas fa-bars"></i>
+</label>
+ 
+<ul class="nav-links">
+ 
+<li><a href="index.html">Home</a></li>
+ 
+<li><a href="about.html">About Us</a></li>
+ 
+<li><a href="discovery.html" style="color: var(--primary);">Discovery</a></li>
+ 
+<li><a href="the action hub page.html">Action Hub</a></li>
+ 
+<li><a href="action resualt page.html">Action Result</a></li>
+ 
+</ul>
+ 
+</nav>
+ 
+<main class="discovery-container">
+ 
+<div class="section-title">
+<h1>What Causes Plastic Pollution?</h1>
+<hr>
+</div>
+ 
+<div class="causes-grid">
+ 
+<div class="cause-box">
+<h3>Plastics</h3>
+<p>Bottles, bags, and microplastics that clog waterways and severely harm local aquatic life and ecosystems.</p>
+</div>
+ 
+<div class="cause-box">
+<h3>Overproduction</h3>
+<p>Most plastics are cheaply mass-produced from fossil fuels, making them widely abundant and easily discarded.</p>
+</div>
+ 
+<div class="cause-box">
+<h3>Weak Waste Management</h3>
+<p>Collection and processing infrastructures are underdeveloped. Materials are often dumped in canals or left in open landfills.</p>
+</div>
+ 
+</div>
+ 
+<div class="media-grid">
+ 
+<div class="info-card">
+ 
+<p>Myanmar's rapid economic growth and urban expansion have brought with them a mounting waste crisis. Cities like Yangon and Mandalay are struggling to cope with the sheer volume of waste generated daily. Yangon alone produces more than 4,160 tons of municipal waste per day, while Mandalay adds another 1,120 tons. Alarmingly, around 13% of this waste is plastic, with an estimated 80 million plastic bags used every day nationwide.</p>
+ 
+<a href="https://www.switch-asia.eu/project/prevent-plastics/" target="_blank" class="explore-link">Explore the Prevent Plastics Project <i class="fas fa-arrow-right"></i></a>
+ 
+</div>
+ 
+<div class="video-box">
+ 
+<video controls loop muted>
+ 
+<source src="Image/What_Is_PLASTIC_POLLUTION_What_Causes_Plastic_Pollution_Th.mp4" type="video/mp4">
+ 
+
+ 
+</video>
+ 
+</div>
+ 
+</div>
+ 
+<div class="inner-section">
+ 
+<h2>Smart Technological Solutions</h2>
+ 
+<div class="solutions-grid">
+ 
+<div class="solution-card">
+<strong>Filtration Systems</strong>
+<img src="Image/plastic in water.jpg" alt="Filtration">
+</div>
+ 
+<div class="solution-card">
+<strong>IoT-enabled Bins</strong>
+<img src="Image/IoT-enabled Bins.webp" alt="IoT Bins">
+</div>
+ 
+<div class="solution-card">
+<strong>River Restoration</strong>
+<img src="Image/Restoration.jpg" alt="Restoration">
+</div>
+ 
+<div class="solution-card">
+<strong>Chemical Recycling</strong>
+<img src="Image/ocean-pollution-23-1-1-1.jpg" alt="Chemical Recycling">
+</div>
+ 
+</div>
+ 
+</div>
+ 
+<div class="inner-section">
+ 
+<h2>Smart City Sensor Frameworks</h2>
+ 
+<div class="sensor-stack">
+ 
+<div class="sensor-card">
+<strong>Water Quality Sensors:</strong>
+Detect microplastics, toxins, and bacterial levels dynamically across urban water supplies.
+</div>
+ 
+<div class="sensor-card">
+<strong>Pipeline Sensors:</strong>
+Pinpoint infrastructure leaks in real time before valuable water is wasted.
+</div>
+ 
+<div class="sensor-card">
+<strong>Satellite & Drone Mapping:</strong>
+Identify plastic accumulation hot-spots across vulnerable coastal areas.
+</div>
+ 
+</div>
+ 
+</div>
+ 
+</main>
+ 
+<footer>
+ 
+<div class="footer-grid">
+ 
+<div class="footer-col">
+ 
+<h4>RecycledForLife</h4>
+ 
+<p>A student-led initiative focused on making Yangon the cleanest city in Southeast Asia.</p>
+ 
+</div>
+ 
+<div class="footer-col">
+ 
+<h4>Navigation</h4>
+ 
+<ul>
+ 
+<li><a href="index.html">Home</a></li>
+ 
+<li><a href="discovery.html">Discovery</a></li>
+ 
+<li><a href="the action hub page.html">Action Hub</a></li>
+ 
+</ul>
+ 
+</div>
+ 
+</div>
+ 
+</footer>
+ 
+</body>
+</html>
